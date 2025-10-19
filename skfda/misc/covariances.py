@@ -392,7 +392,8 @@ class Exponential(Covariance):
     _parameters = [("variance", r"\sigma^2"),
                    ("length_scale", r"l")]
 
-    def __init__(self, *, variance: float=1., length_scale: float=1.):
+    def __init__(self, *, variance: float=1.0, length_scale: float=1.0):
+        """TODO: Implement this function"""
         self.variance = variance
         self.length_scale = length_scale
 

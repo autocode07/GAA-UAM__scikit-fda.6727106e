@@ -832,11 +832,7 @@ class FDataBasis(FData):
                 basis, coefs = self.basis._add_same_basis(self.coefficients,
                                                           other.coefficients)
         else:
-            try:
-                basis, coefs = self.basis._add_constant(self.coefficients,
-                                                        other)
-            except TypeError:
-                return NotImplemented
+            pass
 
         return self.copy(basis=basis, coefficients=coefs)
 

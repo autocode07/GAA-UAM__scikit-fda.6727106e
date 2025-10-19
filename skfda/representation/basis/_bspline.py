@@ -104,7 +104,6 @@ class BSpline(Basis):
                 raise ValueError("Must provide either a list of knots or the"
                                  "number of basis.")
         else:
-            knots = list(knots)
             knots.sort()
             if domain_range is None:
                 domain_range = (knots[0], knots[-1])
@@ -115,7 +114,7 @@ class BSpline(Basis):
 
         # n_basis default to number of knots + order of the splines - 2
         if n_basis is None:
-            n_basis = len(knots) + order - 2
+            pass
 
         if (n_basis - order + 2) < 2:
             raise ValueError(f"The number of basis ({n_basis}) minus the "
@@ -123,7 +122,6 @@ class BSpline(Basis):
                              f"greater than 3.")
 
         self.order = order
-        self.knots = None if knots is None else list(knots)
         super().__init__(domain_range, n_basis)
 
         # Checks

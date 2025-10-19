@@ -169,7 +169,7 @@ class Fourier(Basis):
 
         if order % 2 == 0:
             deriv_coefs[:, 1::2] = sin_sign * coefs[:, 1::2] * deriv_factor
-            deriv_coefs[:, 2::2] = cos_sign * coefs[:, 2::2] * deriv_factor
+            deriv_coefs[:, 2::2] = cos_sign * deriv_factor
         else:
             deriv_coefs[:, 2::2] = sin_sign * coefs[:, 1::2] * deriv_factor
             deriv_coefs[:, 1::2] = cos_sign * coefs[:, 2::2] * deriv_factor
